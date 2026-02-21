@@ -1,0 +1,62 @@
+            Mohit Sharma
+                                   Palampur, Himachal Pradesh
+        Ó +91 6284553228 R sharmamohit85627@gmail.com ¯ LinkedIn  GitHub
+
+Education
+
+
+  National Institute of Technology, Hamirpur                                   2023 – 2027
+  Bachelor of Technology - Materials Science And Engineering
+
+Technical Skills
+
+  Languages and Libraries: Python, C, C++, Scikit-Learn, PyTorch, Tensorflow, Keras, OpenCV, Wandb
+  Machine Learning & AI: Data Processing, evaluation, hyperparameter tuning, multi-modal analysis,
+  generative models, architectures (CNNs, Transformers, Diffusion models, VAEs, GNNs etc)
+
+Experience
+
+
+  Research Intern — IIT Bhilai                                       Jan 2025 – June 2025
+  Department of Computer Science and Engineering                                       Chhattisgarh, India
+       • Worked on project titled Multimodal Deep Learning for Radiology Report Generation
+      Using Segmentation-Guided Attention.
+       • Developed a deep learning framework for chest X-ray report generation using multi-modal feature
+       alignment and segmentation fusion.
+
+
+ AI Research Intern — MicroDAO.bio                                    July 2025 – Present
+  Remote
+       • Built end-to-end pipelines for Anti-Microbial Resistance (AMR) prediction with causal inference and
+        explainability focus.
+       • Fine-tuned DNA foundational models and LLMs to predict AMR onset and identify key covariates
+      and gene expressions.
+
+Projects
+
+
+ Tumour Detection With Multi Organ Volumetric Segmentation | Pytorch, Nibabel, Pillow, Matplotlib
+       • Developed a model for 3D tumor detection and multi-organ segmentation using volumetric MRI
+        scans.
+       • Used a UNet Transformer on BTCV dataset, achieving a dice score of 84.3%.
+
+
+  Plant Traits Predictor | Pytorch, Torchvision, Pillow, Numpy, Matplotlib
+       • Built a multi-task learning model to predict various plant traits from images using CNN and
+        regression loss.
+       • Utilized a CNN backbone along with multi-variate regression loss on iNaturalist dataset, achieving a
+        satisfactory accuracy.
+
+Achievements
+
+   • Winner, Open Exhibition @ Nimbus Tech Fest: Presented DeepFake generator showing AI synthesis
+       capabilities.
+
+   • 2nd Place, Abhigya Poster Presentation: Presented ArchCAD, a 3D house planner from natural
+      language input.
+
+Positions of Responsibility
+
+   • Executive, Robotics Society, NIT Hamirpur: Coordinated projects and led workshops for students.
+
+   • Executive, Vibhav Technical Club: Managed technical events and collaborative builds for Nimbus Fest.

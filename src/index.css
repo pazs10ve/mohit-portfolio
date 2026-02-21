@@ -1,0 +1,248 @@
+/* ============================================
+   NEURAL TERMINAL — Design System
+   ============================================ */
+
+:root {
+  /* Colors — Phosphor palette */
+  --terminal-green: #00ff41;
+  --terminal-green-dim: #00cc33;
+  --terminal-green-glow: rgba(0, 255, 65, 0.15);
+  --terminal-cyan: #00e5ff;
+  --terminal-cyan-dim: #00b8d4;
+  --terminal-cyan-glow: rgba(0, 229, 255, 0.15);
+  --terminal-amber: #ffab00;
+  --terminal-amber-dim: #ff8f00;
+  --terminal-amber-glow: rgba(255, 171, 0, 0.12);
+  --terminal-red: #ff1744;
+  --terminal-magenta: #e040fb;
+  --terminal-white: #e0e0e0;
+  --terminal-white-bright: #ffffff;
+  --terminal-gray: #6b7280;
+  --terminal-gray-light: #9ca3af;
+
+  /* Domain colors */
+  --domain-ml: #00e5ff;
+  --domain-genai: #e040fb;
+  --domain-bio: #00ff41;
+  --domain-startup: #ffab00;
+  --domain-core: #82b1ff;
+  --domain-other: #9ca3af;
+
+  /* Backgrounds */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #0f1117;
+  --bg-terminal: #0c0c14;
+  --bg-terminal-header: #1a1a2e;
+  --bg-glass: rgba(15, 17, 23, 0.85);
+  --bg-glass-hover: rgba(20, 22, 30, 0.95);
+  --bg-card: rgba(15, 20, 30, 0.6);
+  --bg-card-hover: rgba(20, 25, 40, 0.8);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(0, 255, 65, 0.2);
+  --border-glass: rgba(255, 255, 255, 0.08);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 1.8rem;
+  --font-size-sm: 1.9rem;
+  --font-size-base: 2rem;
+  --font-size-md: 2.125rem;
+  --font-size-lg: 2.25rem;
+  --font-size-xl: 2.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+
+  /* Effects */
+  --glow-green: 0 0 10px rgba(0, 255, 65, 0.3), 0 0 40px rgba(0, 255, 65, 0.1);
+  --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.3), 0 0 40px rgba(0, 229, 255, 0.1);
+  --glow-amber: 0 0 10px rgba(255, 171, 0, 0.3), 0 0 40px rgba(255, 171, 0, 0.1);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --terminal-max-width: 1300px;
+  --terminal-border-radius: 12px;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg-primary);
+  color: var(--terminal-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+a {
+  color: var(--terminal-cyan);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--terminal-cyan-dim);
+  text-shadow: var(--glow-cyan);
+}
+
+::selection {
+  background: rgba(0, 255, 65, 0.25);
+  color: var(--terminal-white-bright);
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.4);
+}
+
+/* ============================================
+   CRT Effect Overlay
+   ============================================ */
+
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.crt-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: scanlines 0.05s steps(1) infinite;
+}
+
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+
+/* ============================================
+   Glassmorphism Utility
+   ============================================ */
+
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+}
+
+.glass-panel:hover {
+  background: var(--bg-glass-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================
+   Terminal Typography
+   ============================================ */
+
+.text-green { color: var(--terminal-green); }
+.text-cyan { color: var(--terminal-cyan); }
+.text-amber { color: var(--terminal-amber); }
+.text-red { color: var(--terminal-red); }
+.text-magenta { color: var(--terminal-magenta); }
+.text-gray { color: var(--terminal-gray); }
+.text-white { color: var(--terminal-white); }
+.text-dim { opacity: 0.6; }
+.text-bright { color: var(--terminal-white-bright); font-weight: 600; }
+
+.glow-green { text-shadow: var(--glow-green); }
+.glow-cyan { text-shadow: var(--glow-cyan); }
+.glow-amber { text-shadow: var(--glow-amber); }
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.85rem;
+    --font-size-base: 0.9rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.1rem;
+    --font-size-xl: 1.3rem;
+    --font-size-2xl: 1.6rem;
+    --terminal-border-radius: 0px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --font-size-xs: 0.7rem;
+    --font-size-sm: 0.8rem;
+    --font-size-base: 0.85rem;
+    --space-md: 12px;
+    --space-lg: 16px;
+  }
+}
